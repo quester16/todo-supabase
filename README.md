@@ -1,17 +1,49 @@
-## BaaS - Backend as a Service на примере Supabase
+# Todo App (Next.js + Supabase)
 
-![BaaS](./images/baas.png)
+Простое Todo-приложение на **Next.js (App Router)** с backend на **Supabase**.
 
-Основные возможности BaaS:
+---
 
-- Аутентификация и авторизация - готовые решения для входа через email, соцсети, OAuth
-- База данных - облачное хранилище с API для CRUD операций, часто в реальном времени
-- Файловое хранилище - загрузка и хранение изображений, видео, документов
-- API и serverless функции - бэкенд-логика без управления серверами
-- Push-уведомления - отправка уведомлений на мобильные устройства
-- Аналитика - сбор данных о пользователях и их поведении
-- Безопасность - встроенные правила доступа и шифрование данных
+## Возможности
 
-Примеры сервисов: Firebase, Supabase, AWS Amplify, Back4App.
+- Регистрация по Email + Password  
+- Подтверждение email (confirmation link)  
+- Авторизация через Google (OAuth)  
+- Защищённые маршруты через middleware  
+- Todos, привязанные к текущему пользователю (RLS)
 
-![SupabaseVsFirebase](./images/supabase-vs-firebase.png)
+---
+
+## Технологии
+
+- Next.js (App Router)
+- Supabase (Auth + Postgres)
+- TypeScript
+
+---
+
+## Аутентификация
+
+### Email / Password
+1. Пользователь регистрируется
+2. Supabase отправляет письмо с подтверждением
+3. Пользователь кликает по ссылке
+4. Редирект на `/auth/callback`
+5. Создаётся сессия и пользователь авторизован
+
+## Переменные окружения
+
+```env
+SUPABASE_URL=...
+SUPABASE_ANON_KEY=...
+
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+
+```
+## Getting Started
+
+```bash
+npm install
+npm run dev
+
