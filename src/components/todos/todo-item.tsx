@@ -28,21 +28,28 @@ export function TodoItem({ id, title, completed }: TodoItemProps) {
   };
 
   return (
-    <div
-      className={`flex items-center gap-3 p-4 bg-gray-600 border border-gray-800 rounded-md transition-opacity opacity-100 `}
-    >
+    <div className="flex items-center gap-3 rounded bg-white p-3">
       <form action={handleUpdate}>
-        <button type="submit" className="flex-shrink-0" disabled={isPending}>
+        <button
+          type="submit"
+          disabled={isPending}
+          className="flex-shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+          aria-label={
+            optimisticCompleted ? "Mark as not completed" : "Mark as completed"
+          }
+        >
           <div
-            className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors bg-blue-600 border-blue-600 ${
+            className={[
+              "flex h-5 w-5 items-center justify-center rounded border",
+              "transition-colors",
               optimisticCompleted
-                ? "bg-blue-600 border-blue-600"
-                : "border-gray-300"
-            }`}
+                ? "border-gray-500 bg-gray-700"
+                : "border-gray-300 bg-white",
+            ].join(" ")}
           >
             {optimisticCompleted && (
               <svg
-                className="w-3 h-3 text-white"
+                className="h-3 w-3 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -60,19 +67,21 @@ export function TodoItem({ id, title, completed }: TodoItemProps) {
       </form>
 
       <span
-        className={`flex-1 transition-all ${
-          optimisticCompleted ? "line-through text-gray-400" : ""
-        }`}
+        className={[
+          "flex-1 text-sm",
+          optimisticCompleted ? "text-gray-500 line-through" : "text-gray-900",
+        ].join(" ")}
       >
         {title}
       </span>
 
-      {isPending && <span className="animate-spin">↻</span>}
+      {isPending && <span className="text-xs text-gray-500">Saving…</span>}
+
       <form action={handleDelete}>
         <button
           type="submit"
-          className="text-red-600 hover:text-red-800 text-sm disabled:opacity-50"
           disabled={isPending}
+          className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           Delete
         </button>

@@ -5,17 +5,21 @@ export async function proxy(req: NextRequest) {
   const response = NextResponse.next({
     request: { headers: req.headers },
   });
+  const pathname = req.nextUrl.pathname;
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && !req.nextUrl.pathname.startsWith("/login")) {
+  const isPublicRoute =
+    pathname.startsWith("/login") || pathname.startsWith("/auth/callback");
+
+  if (!user && !isPublicRoute) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  if (user && req.nextUrl.pathname.startsWith("/login")) {
+  if (user && isPublicRoute) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 

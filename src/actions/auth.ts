@@ -13,14 +13,16 @@ export async function signUp(prevData: any, formData: FormData) {
   const { error } = await supabase.auth.signUp({
     email,
     password,
+    options: {
+      emailRedirectTo: "http://localhost:3000/auth/callback",
+    },
   });
 
   if (error) {
-    return { error: error.message };
+    return { error: error.message, success: false };
   }
 
-  revalidatePath("/");
-  redirect("/");
+  return { success: true, error: "" };
 }
 
 export async function signIn(prevData: any, formData: FormData) {

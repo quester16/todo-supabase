@@ -22,7 +22,7 @@ export async function createTodo(prevData: any, formData: FormData) {
 
   const { error } = await supabase
     .from("todos")
-    .insert({ title, user_id: user.id, isCompleted: false });
+    .insert({ title, user_id: user.id, is_completed: false });
 
   if (error) {
     return { error: error.message };
@@ -46,7 +46,7 @@ export async function toggleIsCompleted(id: string) {
 
   const { data: todo } = await supabase
     .from("todos")
-    .select("isCompleted")
+    .select("is_completed")
     .eq("id", id)
     .single();
 
@@ -56,7 +56,7 @@ export async function toggleIsCompleted(id: string) {
 
   const { error } = await supabase
     .from("todos")
-    .update({ isCompleted: !todo.isCompleted })
+    .update({ is_completed: !todo.is_completed })
     .eq("id", id);
 
   if (error) {
